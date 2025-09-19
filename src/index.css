@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FRA Atlas Design System - Forest Rights Management */
+/* All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Primary Colors - Forest Green & Deep Blue */
+    --forest-green: 120 61% 34%;        /* #228B22 */
+    --deep-blue: 223 71% 21%;            /* #1E3A8A */
+    --pure-white: 0 0% 100%;             /* #FFFFFF */
+    --earthy-beige: 31 44% 87%;          /* #EED9C4 */
+    --clay-orange: 16 100% 66%;          /* #FF7F50 */
+    
+    /* Status Colors */
+    --approved-green: 120 50% 45%;       /* Brighter green for approved claims */
+    --pending-yellow: 45 93% 58%;        /* Warning yellow for pending */
+    --rejected-red: 0 84% 60%;           /* Red for rejected claims */
+    
+    /* Map & Data Colors */
+    --forest-dark: 120 30% 25%;          /* Dark forest for map layers */
+    --water-blue: 210 100% 56%;          /* Water bodies */
+    --land-brown: 30 45% 45%;            /* Agricultural land */
+    
+    /* Semantic Design System */
+    --background: var(--pure-white);
+    --foreground: 220 13% 18%;
+    
+    --card: var(--pure-white);
+    --card-foreground: 220 13% 18%;
+    
+    --popover: var(--pure-white);
+    --popover-foreground: 220 13% 18%;
+    
+    --primary: var(--forest-green);
+    --primary-foreground: var(--pure-white);
+    
+    --secondary: var(--earthy-beige);
+    --secondary-foreground: var(--deep-blue);
+    
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    --accent: var(--clay-orange);
+    --accent-foreground: var(--pure-white);
+    
+    --destructive: var(--rejected-red);
+    --destructive-foreground: var(--pure-white);
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: var(--forest-green);
+    
+    --radius: 0.75rem;
+    
+    /* FRA-specific gradients */
+    --gradient-forest: linear-gradient(135deg, hsl(var(--forest-green)), hsl(var(--forest-dark)));
+    --gradient-earth: linear-gradient(135deg, hsl(var(--earthy-beige)), hsl(var(--clay-orange)));
+    --gradient-government: linear-gradient(135deg, hsl(var(--deep-blue)), hsl(var(--forest-green)));
+    --gradient-overlay: linear-gradient(180deg, transparent, hsl(var(--forest-green) / 0.1));
+    
+    /* Shadow system with earthy tones */
+    --shadow-soft: 0 2px 8px hsl(var(--forest-green) / 0.1);
+    --shadow-medium: 0 4px 20px hsl(var(--forest-green) / 0.15);
+    --shadow-strong: 0 8px 30px hsl(var(--forest-green) / 0.2);
+    --shadow-glow: 0 0 20px hsl(var(--clay-orange) / 0.3);
+    
+    /* Animation variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Sidebar with government theme */
+    --sidebar-background: var(--earthy-beige);
+    --sidebar-foreground: var(--deep-blue);
+    --sidebar-primary: var(--forest-green);
+    --sidebar-primary-foreground: var(--pure-white);
+    --sidebar-accent: hsl(var(--earthy-beige) / 0.7);
+    --sidebar-accent-foreground: var(--deep-blue);
+    --sidebar-border: hsl(var(--forest-green) / 0.2);
+    --sidebar-ring: var(--clay-orange);
+  }
+
+  .dark {
+    /* Dark mode with forest theme */
+    --background: 120 30% 8%;              /* Very dark forest green */
+    --foreground: var(--pure-white);
+    
+    --card: 120 25% 12%;
+    --card-foreground: var(--pure-white);
+    
+    --popover: 120 25% 12%;
+    --popover-foreground: var(--pure-white);
+    
+    --primary: var(--clay-orange);
+    --primary-foreground: 120 30% 8%;
+    
+    --secondary: 120 20% 15%;
+    --secondary-foreground: var(--pure-white);
+    
+    --muted: 120 20% 15%;
+    --muted-foreground: 210 20% 65%;
+    
+    --accent: var(--clay-orange);
+    --accent-foreground: 120 30% 8%;
+    
+    --destructive: var(--rejected-red);
+    --destructive-foreground: var(--pure-white);
+    
+    --border: 120 20% 20%;
+    --input: 120 20% 20%;
+    --ring: var(--clay-orange);
+    
+    --sidebar-background: 120 25% 10%;
+    --sidebar-foreground: var(--pure-white);
+    --sidebar-primary: var(--clay-orange);
+    --sidebar-primary-foreground: 120 30% 8%;
+    --sidebar-accent: 120 20% 18%;
+    --sidebar-accent-foreground: var(--pure-white);
+    --sidebar-border: 120 20% 20%;
+    --sidebar-ring: var(--clay-orange);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Government-friendly typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+  
+  /* Smooth animations for all interactive elements */
+  button, a, [role="button"] {
+    transition: var(--transition-smooth);
+  }
+}
+
+@layer components {
+  /* FRA-specific component styles */
+  .map-container {
+    @apply rounded-lg shadow-[var(--shadow-medium)] overflow-hidden border border-border;
+  }
+  
+  .status-indicator-approved {
+    @apply bg-[hsl(var(--approved-green))] text-white;
+  }
+  
+  .status-indicator-pending {
+    @apply bg-[hsl(var(--pending-yellow))] text-gray-900;
+  }
+  
+  .status-indicator-rejected {
+    @apply bg-[hsl(var(--rejected-red))] text-white;
+  }
+  
+  .gradient-government {
+    background: var(--gradient-government);
+  }
+  
+  .gradient-forest {
+    background: var(--gradient-forest);
+  }
+  
+  .gradient-earth {
+    background: var(--gradient-earth);
+  }
+  
+  .tribal-pattern {
+    background-image: 
+      radial-gradient(circle at 2px 2px, hsl(var(--forest-green) / 0.1) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+  
+  /* Map legend styles */
+  .legend-item {
+    @apply flex items-center gap-2 text-sm font-medium;
+  }
+  
+  .legend-color {
+    @apply w-4 h-4 rounded-sm border border-border shadow-sm;
+  }
+  
+  /* FRA claim cards */
+  .claim-card {
+    @apply bg-card border border-border rounded-lg p-4 shadow-[var(--shadow-soft)] 
+           hover:shadow-[var(--shadow-medium)] transition-all duration-300;
+  }
+  
+  .claim-card:hover {
+    transform: translateY(-2px);
+  }
+  
+  /* Navigation animations */
+  .nav-item {
+    @apply relative overflow-hidden;
+  }
+  
+  .nav-item::before {
+    @apply absolute inset-x-0 bottom-0 h-0.5 bg-[hsl(var(--clay-orange))] 
+           transform scale-x-0 transition-transform duration-300 origin-left;
+    content: '';
+  }
+  
+  .nav-item:hover::before,
+  .nav-item.active::before {
+    @apply scale-x-100;
+  }
+}
