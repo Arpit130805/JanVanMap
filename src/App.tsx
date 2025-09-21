@@ -11,7 +11,6 @@ import InsightsPage from "./pages/InsightsPage";
 import AlertsMonitoring from "./pages/AlertsMonitoring";
 import ResourcesLegalAid from "./pages/ResourcesLegalAid";
 import NotFound from "./pages/NotFound";
-import CommunityTools from "./pages/CommunityTools";
 import AdminAnalytics from "./pages/AdminAnalytics";
 import { DarkModeProvider } from "@/components/DarkModeContext";
 
@@ -37,7 +36,6 @@ function AnimatedRoutes() {
           <Route path="/alerts" element={<AlertsMonitoring />} />
           <Route path="/resources" element={<ResourcesLegalAid />} />
           <Route path="/admin" element={<AdminAnalytics />} />
-          <Route path="/community" element={<CommunityTools />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

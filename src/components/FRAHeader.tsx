@@ -28,7 +28,6 @@ const navigationItems = [
   { name: "FRA Atlas", href: "/atlas", icon: Map },
   { name: "Claims & Records", href: "/claims", icon: FileText },
   { name: "AI Insights", href: "/insights", icon: Brain },
-  { name: "Community Tools", href: "/community", icon: Users },
   { name: "Alerts & Monitoring", href: "/alerts", icon: AlertTriangle },
   { name: "Resources & Legal Aid", href: "/resources", icon: BookOpen },
   { name: "Admin & Analytics", href: "/admin", icon: BarChart3 },
