@@ -72,6 +72,29 @@ const Index = () => {
         className="min-h-screen bg-background"
       >
         <FRAHeader />
+        {/* Landing Hero Section */}
+        <section className="relative w-full h-[320px] md:h-[420px] flex items-center justify-center overflow-hidden mb-8">
+          <img
+            src="/1689934410_beautiful-pine-trees-mountains.jpg"
+            alt="Beautiful pine trees and mountains"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-90"
+            draggable="false"
+          />
+          {/* Simple dark gradient at the bottom for clean fade-out */}
+          <div className="pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+            <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          </div>
+          <div className="relative z-10 text-center text-white drop-shadow-xl px-4">
+            <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Welcome to Jan Van Map</h1>
+            <p className="text-lg md:text-2xl max-w-2xl mx-auto mb-4">
+              Empowering communities and authorities with AI-powered WebGIS for Forest Rights Act monitoring and decision support.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button size="lg" className="gradient-government text-white font-semibold shadow-lg">Get Started</Button>
+              <Button size="lg" variant="outline" className="bg-white/80 text-primary font-semibold shadow-lg">Learn More</Button>
+            </div>
+          </div>
+        </section>
         <main className="container px-4 py-8 space-y-8">
           {/* Welcome Section */}
           <motion.div
