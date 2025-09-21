@@ -20,13 +20,12 @@ const AtlasPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <FRAHeader />
-      
       <main className="container px-4 py-8">
         {/* Page Header */}
         <div className="mb-8 animate-fade-in">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
+              <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
                 <Map className="h-8 w-8 text-primary" />
                 FRA Atlas - Interactive WebGIS
               </h1>

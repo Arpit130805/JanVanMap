@@ -193,52 +193,20 @@ const AlertsMonitoring = () => {
                         </div>
 
                         <div className="grid grid-cols-3 gap-4 mb-3">
-                          <div className="text-center">
-                            <div className="text-sm font-medium text-accent">
-                              {alert.area}
-                            </div>
-                            <div className="text-xs text-muted-foreground">
-                              Affected Area
-                            </div>
-                          </div>
-                          <div className="text-center">
-                            <div className="text-sm font-medium text-primary">
-                              {alert.confidence}%
-                            </div>
-                            <div className="text-xs text-muted-foreground">
-                              Confidence
-                            </div>
-                          </div>
-                          <div className="text-center">
-                            <div className="text-sm font-medium">
-                              {alert.detected}
-                            </div>
-                            <div className="text-xs text-muted-foreground">
-                              Detected
-                            </div>
-                          </div>
+                          {/* Add any additional alert info here if needed */}
                         </div>
-
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className={`w-2 h-2 rounded-full ${
-                              alert.status === 'active' ? 'bg-red-500 animate-pulse' :
-                              alert.status === 'investigating' ? 'bg-yellow-500' : 'bg-green-500'
-                            }`} />
-                            <span className="text-xs text-muted-foreground capitalize">
-                              {alert.status}
-                            </span>
-                          </div>
-                          <Button variant="outline" size="sm">
-                            View Details
-                            <ArrowRight className="h-3 w-3 ml-1" />
-                          </Button>
-                        </div>
+                        <span className="text-xs text-muted-foreground capitalize">
+                          {alert.status}
+                        </span>
+                        <Button variant="outline" size="sm">
+                          View Details
+                          <ArrowRight className="h-3 w-3 ml-1" />
+                        </Button>
                       </div>
                     ))}
-                  </CardContent>
-                </Card>
-              </div>
+                    </CardContent>
+                  </Card>
+                </div>
 
               {/* Alert Details Sidebar */}
               <div className="space-y-6">

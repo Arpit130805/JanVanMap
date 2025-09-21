@@ -19,6 +19,9 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import fraLogo from "@/assets/fra-logo.jpg";
+import { Toggle } from "@/components/ui/toggle";
+import { useDarkMode } from "@/components/useDarkMode";
+import { Moon, Sun } from "lucide-react";
 
 const navigationItems = [
   { name: "Dashboard", href: "/", icon: Home },
@@ -31,9 +34,11 @@ const navigationItems = [
   { name: "Admin & Analytics", href: "/admin", icon: BarChart3 },
 ];
 
+
 export const FRAHeader = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { darkMode, toggleDarkMode } = useDarkMode();
 
   const isActive = (href: string) => {
     return location.pathname === href;
@@ -112,6 +117,18 @@ export const FRAHeader = () => {
             <Button variant="ghost" size="sm" className="hidden md:flex">
               <Search className="h-4 w-4" />
             </Button>
+
+            {/* Dark Mode Toggle */}
+            <Toggle
+              aria-label="Toggle dark mode"
+              pressed={darkMode}
+              onPressedChange={toggleDarkMode}
+              variant="outline"
+              size="sm"
+              className="flex items-center justify-center"
+            >
+              {darkMode ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            </Toggle>
 
             {/* Mobile Menu Toggle */}
             <Button

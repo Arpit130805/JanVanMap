@@ -19,7 +19,8 @@ import {
   RotateCcw,
   MapPin
 } from "lucide-react";
-import heroForest from "@/assets/hero-forest.jpg";
+import { MapContainer, TileLayer, Marker, Popup, ZoomControl } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
 
 const mapLayers = [
   { id: "base", name: "Base Map", active: true, color: "bg-gray-400" },
@@ -74,45 +75,74 @@ export const FRAMap = () => {
           </CardHeader>
           <CardContent className="p-0">
             <div className="relative h-[600px] bg-gradient-to-b from-blue-50 to-green-50 rounded-lg overflow-hidden">
-              {/* Map Background */}
-              <img 
-                src={heroForest} 
-                alt="Forest Map View" 
-                className="absolute inset-0 w-full h-full object-cover opacity-80"
-              />
-              
-              {/* Map Overlay */}
-              <div className="absolute inset-0 gradient-overlay" />
-              
-              {/* Map Controls */}
-              <div className="absolute top-4 right-4 flex flex-col gap-2">
-                <Button variant="secondary" size="sm" className="shadow-lg">
-                  <ZoomIn className="h-4 w-4" />
-                </Button>
-                <Button variant="secondary" size="sm" className="shadow-lg">
-                  <ZoomOut className="h-4 w-4" />
-                </Button>
-                <Button variant="secondary" size="sm" className="shadow-lg">
-                  <RotateCcw className="h-4 w-4" />
-                </Button>
-              </div>
-
-              {/* Sample Map Markers */}
-              <div className="absolute top-1/4 left-1/3 animate-pulse-glow">
-                <div className="w-4 h-4 bg-[hsl(var(--approved-green))] rounded-full border-2 border-white shadow-lg cursor-pointer" />
-              </div>
-              <div className="absolute top-1/2 left-1/2 animate-pulse-glow" style={{ animationDelay: "0.5s" }}>
-                <div className="w-4 h-4 bg-[hsl(var(--pending-yellow))] rounded-full border-2 border-white shadow-lg cursor-pointer" />
-              </div>
-              <div className="absolute top-3/4 left-2/3 animate-pulse-glow" style={{ animationDelay: "1s" }}>
-                <div className="w-4 h-4 bg-[hsl(var(--forest-green))] rounded-full border-2 border-white shadow-lg cursor-pointer" />
-              </div>
-
+              {/* Interactive Leaflet Map */}
+              <MapContainer
+                center={[23.25, 77.41]}
+                zoom={7}
+                scrollWheelZoom={true}
+                style={{ height: "100%", width: "100%", zIndex: 1 }}
+                className="absolute inset-0 w-full h-full"
+                zoomControl={false}
+              >
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                {/* Base Map always visible */}
+                {activeLayers.includes("base") && (
+                  <Marker position={[23.25, 77.41]}>
+                    <Popup>Bhopal (Base Map)</Popup>
+                  </Marker>
+                )}
+                {/* Individual Forest Rights */}
+                {activeLayers.includes("ifr") && (
+                  <Marker position={[22.57, 75.78]}>
+                    <Popup>Individual Forest Right: Indore</Popup>
+                  </Marker>
+                )}
+                {/* Community Forest Rights */}
+                {activeLayers.includes("cfr") && (
+                  <Marker position={[19.3198, 82.1277]}>
+                    <Popup>Community Forest Right: Bastar</Popup>
+                  </Marker>
+                )}
+                {/* Community Rights */}
+                {activeLayers.includes("cr") && (
+                  <Marker position={[21.6288, 85.5822]}>
+                    <Popup>Community Right: Keonjhar</Popup>
+                  </Marker>
+                )}
+                {/* Water Bodies */}
+                {activeLayers.includes("water") && (
+                  <Marker position={[20.27, 85.84]}>
+                    <Popup>Water Body: Bhubaneswar</Popup>
+                  </Marker>
+                )}
+                {/* Settlements */}
+                {activeLayers.includes("settlements") && (
+                  <Marker position={[18.1124, 79.0193]}>
+                    <Popup>Settlement: Telangana</Popup>
+                  </Marker>
+                )}
+                {/* Biodiversity Zones */}
+                {activeLayers.includes("biodiversity") && (
+                  <Marker position={[24.5854, 73.7125]}>
+                    <Popup>Biodiversity Zone: Udaipur</Popup>
+                  </Marker>
+                )}
+                {/* Govt Schemes */}
+                {activeLayers.includes("schemes") && (
+                  <Marker position={[23.8315, 91.2868]}>
+                    <Popup>Govt Scheme: Tripura</Popup>
+                  </Marker>
+                )}
+                <ZoomControl position="topright" />
+              </MapContainer>
               {/* Map Info Panel */}
-              <div className="absolute bottom-4 left-4 bg-card/95 backdrop-blur rounded-lg p-4 shadow-lg border">
+              <div className="absolute bottom-4 left-4 bg-card/95 backdrop-blur rounded-lg p-4 shadow-lg border z-[2]">
                 <div className="text-sm font-medium mb-2">Current View: Madhya Pradesh</div>
                 <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                  <span>Zoom: 8</span>
+                  <span>Zoom: 7</span>
                   <span>Lat: 23.25°N</span>
                   <span>Lon: 77.41°E</span>
                 </div>
